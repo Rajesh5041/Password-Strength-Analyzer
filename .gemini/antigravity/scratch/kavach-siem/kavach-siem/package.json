@@ -1,0 +1,12 @@
+{
+  "name": "kavach-siem",
+  "version": "1.0.0",
+  "description": "Kavach - Advanced Security Information & Event Management Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kavach SIEM - Bharat Cyber Security Operations Center</title>
+    <!-- Outfit & JetBrains Mono Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <!-- Dashboard Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="pulse-dot"></span>
+                <div>
+                    <h1>Kavach SIEM Dashboard</h1>
+                    <p class="subtitle">Bharat Cyber Security Operations Center (BSOC) - Local Node</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary btn-sm" id="reset-logs-btn">Reset Threat Feed Logs</button>
+                <div class="live-status-pill">
+                    <span class="status-indicator"></span>
+                    <span>Live Monitoring Feed</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Summary Statistics Grid -->
+        <section class="summary-grid">
+            <div class="metric-card critical">
+                <div class="card-glow"></div>
+                <h3>Critical Threat Alerts</h3>
+                <div class="val" id="metric-critical">0</div>
+            </div>
+            <div class="metric-card high">
+                <div class="card-glow"></div>
+                <h3>High Alerts</h3>
+                <div class="val" id="metric-high">0</div>
+            </div>
+            <div class="metric-card medium">
+                <div class="card-glow"></div>
+                <h3>Medium / Low</h3>
+                <div class="val" id="metric-medium">0</div>
+            </div>
+            <div class="metric-card total">
+                <div class="card-glow"></div>
+                <h3>Total Log Incidents</h3>
+                <div class="val" id="metric-total">0</div>
+            </div>
+        </section>
+
+        <!-- Primary Workspace -->
+        <div class="dashboard-workspace">
+            <!-- Left Panel: Ingestion Control & Network Map -->
+            <div class="left-panel">
+                <!-- Log Ingest Section -->
+                <section class="panel-section log-ingest-card">
+                    <div class="section-title">
+                        <span class="icon">🔌</span>
+                        <h2>Manual Log Ingestion Console</h2>
+                    </div>
+                    <form id="ingest-form">
+                        <div class="form-group">
+                            <label for="ingest-server">Target Node (Server)</label>
+                            <select id="ingest-server" required>
+                                <option value="mumbai-core-db-01">mumbai-core-db-01 (Database Server)</option>
+                                <option value="bengaluru-gateway-prod">bengaluru-gateway-prod (API Router)</option>
+                                <option value="delhi-edge-nginx">delhi-edge-nginx (Load Balancer)</option>
+                                <option value="kolkata-auth-server">kolkata-auth-server (IAM Node)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ingest-ip">Source IP Address</label>
+                                <input type="text" id="ingest-ip" placeholder="e.g. 198.51.100.22" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="ingest-user">Operator / Username</label>
+                                <input type="text" id="ingest-user" placeholder="e.g. priya.nair">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ingest-type">Log Protocol / Type</label>
+                            <select id="ingest-type" required>
+                                <option value="HTTP_ACCESS">HTTP ACCESS (Web Server logs)</option>
+                                <option value="SSH">SSH AUTH (Secure Shell logins)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ingest-msg">Payload / Log Entry Message</label>
+                            <textarea id="ingest-msg" placeholder="Paste server log payload or query script..." rows="3" required></textarea>
+                        </div>
+
+                        <!-- Threat Injection Templates -->
+                        <div class="threat-templates">
+                            <label>Inject Threat Template Payload:</label>
+                            <div class="templates-grid">
+                                <button type="button" class="tmpl-btn" data-type="sqli">SQL Injection</button>
+                                <button type="button" class="tmpl-btn" data-type="xss">XSS Script</button>
+                                <button type="button" class="tmpl-btn" data-type="traversal">Path Traversal</button>
+                                <button type="button" class="tmpl-btn" data-type="scanner">Nikto Scanner Probe</button>
+                                <button type="button" class="tmpl-btn" data-type="bruteforce">SSH Brute Force Trigger</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Ingest Log Feed & Correlate</span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Network Active Map Card -->
+                <section class="panel-section map-card">
+                    <div class="section-title">
+                        <span class="icon">🗺️</span>
+                        <h2>Active System Nodes</h2>
+                    </div>
+                    <div class="network-diagram-container">
+                        <!-- Indian Nodes Diagram -->
+                        <svg class="network-svg" viewBox="0 0 400 300">
+                            <!-- Connection Lines -->
+                            <line x1="200" y1="50" x2="100" y2="150" stroke="#1f293d" stroke-width="2" />
+                            <line x1="200" y1="50" x2="300" y2="150" stroke="#1f293d" stroke-width="2" />
+                            <line x1="100" y1="150" x2="200" y2="250" stroke="#1f293d" stroke-width="2" />
+                            <line x1="300" y1="150" x2="200" y2="250" stroke="#1f293d" stroke-width="2" />
+                            
+                            <!-- Node 1: Delhi -->
+                            <g class="node-group" id="node-delhi">
+                                <circle cx="200" cy="50" r="16" fill="#13172d" stroke="#00d2fc" stroke-width="2" />
+                                <circle class="node-ping" cx="200" cy="50" r="24" fill="transparent" stroke="#00d2fc" stroke-dasharray="2 2" stroke-width="1"/>
+                                <text x="200" y="85" fill="#f1f3f9" font-size="10" font-weight="600" text-anchor="middle">Delhi Edge</text>
+                            </g>
+
+                            <!-- Node 2: Mumbai -->
+                            <g class="node-group" id="node-mumbai">
+                                <circle cx="100" cy="150" r="16" fill="#13172d" stroke="#ff2a5f" stroke-width="2" />
+                                <circle class="node-ping" cx="100" cy="150" r="24" fill="transparent" stroke="#ff2a5f" stroke-dasharray="2 2" stroke-width="1"/>
+                                <text x="100" y="185" fill="#f1f3f9" font-size="10" font-weight="600" text-anchor="middle">Mumbai Database</text>
+                            </g>
+
+                            <!-- Node 3: Kolkata -->
+                            <g class="node-group" id="node-kolkata">
+                                <circle cx="300" cy="150" r="16" fill="#13172d" stroke="#ffd12a" stroke-width="2" />
+                                <circle class="node-ping" cx="300" cy="150" r="24" fill="transparent" stroke="#ffd12a" stroke-dasharray="2 2" stroke-width="1"/>
+                                <text x="300" y="185" fill="#f1f3f9" font-size="10" font-weight="600" text-anchor="middle">Kolkata Auth</text>
+                            </g>
+
+                            <!-- Node 4: Bengaluru -->
+                            <g class="node-group" id="node-bengaluru">
+                                <circle cx="200" cy="250" r="16" fill="#13172d" stroke="#00d2fc" stroke-width="2" />
+                                <circle class="node-ping" cx="200" cy="250" r="24" fill="transparent" stroke="#00d2fc" stroke-dasharray="2 2" stroke-width="1"/>
+                                <text x="200" y="285" fill="#f1f3f9" font-size="10" font-weight="600" text-anchor="middle">Bengaluru Gateway</text>
+                            </g>
+                        </svg>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Panel: Correlated Threat Incidents -->
+            <div class="right-panel">
+                <section class="panel-section incident-logs-card">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <span class="icon">🚨</span>
+                            <h2>Active Security Incidents</h2>
+                        </div>
+                        <div class="controls-row">
+                            <input type="text" id="incident-search" placeholder="Search threats by IP, user, server...">
+                            <div class="filter-tabs">
+                                <button class="tab-btn active" data-severity="all">All</button>
+                                <button class="tab-btn" data-severity="Critical">Critical</button>
+                                <button class="tab-btn" data-severity="High">High</button>
+                                <button class="tab-btn" data-severity="Medium">Medium</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Incidents Feed List -->
+                    <div class="incidents-container">
+                        <div class="incidents-list" id="incidents-feed">
+                            <!-- Populated Dynamically -->
+                        </div>
+                        
+                        <!-- Empty Security Clearance Status -->
+                        <div class="empty-state" id="no-incidents-msg" style="display: none;">
+                            <div class="clear-graphic">🛡️</div>
+                            <h3>All Nodes Secure</h3>
+                            <p>No anomalous patterns detected by Drishti Rules Engine.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Threat Detail & Mitigation Modal -->
+    <div class="modal" id="threat-modal" style="display: none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <header class="modal-header">
+                <div class="modal-title-area">
+                    <span class="severity-badge" id="modal-severity">Critical</span>
+                    <h3 id="modal-title">SQL Injection Attempt</h3>
+                </div>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </header>
+            <div class="modal-body">
+                <div class="modal-meta-grid">
+                    <div class="meta-item">
+                        <span class="meta-lbl">Incident ID</span>
+                        <span class="meta-val" id="modal-id">INC-4592</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-lbl">Target Node</span>
+                        <span class="meta-val" id="modal-server">mumbai-auth-prod</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-lbl">Source IP Address</span>
+                        <span class="meta-val" id="modal-ip">198.51.100.42</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-lbl">Associated User</span>
+                        <span class="meta-val" id="modal-user">unknown</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-lbl">Trigger Rule</span>
+                        <span class="meta-val" id="modal-rule">DRISHTI-2 (SQLi Rule)</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-lbl">Timestamp</span>
+                        <span class="meta-val" id="modal-time">2026-07-15T18:02:22Z</span>
+                    </div>
+                </div>
+
+                <div class="info-block">
+                    <h4>Correlated Evidence Log Entry</h4>
+                    <pre class="code-block" id="modal-evidence">GET /api/v1/customer?id=1%20UNION%20SELECT%20NULL--</pre>
+                </div>
+
+                <div class="info-block">
+                    <h4>Attack Analysis & Description</h4>
+                    <p id="modal-desc">This incident occurs when input values are appended straight to database syntax streams without sanitization or parameter binding.</p>
+                </div>
+
+                <!-- Astra Mitigation Block -->
+                <div class="info-block mitigation-block">
+                    <h4>⚔️ Astra Mitigation Engine Commands</h4>
+                    <p>Apply the following firewall scripts on target servers immediately to block the attacker IP:</p>
+                    
+                    <div class="cmd-tabs">
+                        <button class="cmd-tab-btn active" data-platform="ufw">UFW (Linux)</button>
+                        <button class="cmd-tab-btn" data-platform="iptables">Iptables (Linux)</button>
+                        <button class="cmd-tab-btn" data-platform="netsh">Netsh (Windows)</button>
+                    </div>
+                    <pre class="cmd-code-block" id="modal-mitigation-code">sudo ufw deny from 198.51.100.42</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+[
+  {
+    "timestamp": "2026-07-15T12:15:43.605Z",
+    "server": "mumbai-auth-prod",
+    "source_ip": "103.45.12.90",
+    "user": "aarav.sharma",
+    "log_type": "SSH",
+    "message": "Failed password for aarav.sharma from 103.45.12.90 port 49282 ssh2"
+  },
+  {
+    "timestamp": "2026-07-15T12:17:23.605Z",
+    "server": "mumbai-auth-prod",
+    "source_ip": "103.45.12.90",
+    "user": "aarav.sharma",
+    "log_type": "SSH",
+    "message": "Accepted password for aarav.sharma from 103.45.12.90 port 49282 ssh2"
+  },
+  {
+    "timestamp": "2026-07-15T12:19:03.605Z",
+    "server": "bengaluru-gateway-nginx",
+    "source_ip": "115.110.45.21",
+    "user": "guest",
+    "log_type": "HTTP_ACCESS",
+    "message": "GET /static/assets/logo.png HTTP/1.1 200 4502 Mozilla/5.0"
+  },
+  {
+    "timestamp": "2026-07-15T12:25:43.605Z",
+    "server": "mumbai-auth-prod",
+    "source_ip": "198.51.100.42",
+    "user": "root",
+    "log_type": "SSH",
+    "message": "Failed password for root from 198.51.100.42 port 58921 ssh2"
+  },
+  {
+    "timestamp": "2026-07-15T12:25:53.605Z",
+    "server": "mumbai-auth-prod",
+    "source_ip": "198.51.100.42",
+    "user": "admin",
+    "log_type": "SSH",
+    "message": "Failed password for admin from 198.51.100.42 port 58924 ssh2"
+  },
+  {
+    "timestamp": "2026-07-15T12:26:03.605Z",
+    "server": "mumbai-auth-prod",
+    "source_ip": "198.51.100.42",
+    "user": "ubuntu",
+    "log_type": "SSH",
+    "message": "Failed password for ubuntu from 198.51.100.42 port 58926 ssh2"
+  },
+  {
+    "timestamp": "2026-07-15T12:26:13.605Z",
+    "server": "mumbai-auth-prod",
+    "source_ip": "198.51.100.42",
+    "user": "support",
+    "log_type": "SSH",
+    "message": "Failed password for support from 198.51.100.42 port 58928 ssh2"
+  },
+  {
+    "timestamp": "2026-07-15T12:26:23.605Z",
+    "server": "mumbai-auth-prod",
+    "source_ip": "198.51.100.42",
+    "user": "postgres",
+    "log_type": "SSH",
+    "message": "Failed password for postgres from 198.51.100.42 port 58930 ssh2"
+  },
+  {
+    "timestamp": "2026-07-15T12:34:03.605Z",
+    "server": "delhi-edge-api",
+    "source_ip": "203.0.113.111",
+    "user": "priya.nair",
+    "log_type": "HTTP_ACCESS",
+    "message": "GET /api/v1/customer/profile?id=1025 HTTP/1.1 200 892 Mozilla/5.0"
+  },
+  {
+    "timestamp": "2026-07-15T12:34:13.605Z",
+    "server": "delhi-edge-api",
+    "source_ip": "203.0.113.111",
+    "user": "priya.nair",
+    "log_type": "HTTP_ACCESS",
+    "message": "GET /api/v1/customer/profile?id=1025%20UNION%20SELECT%20NULL,username,password%20FROM%20users-- HTTP/1.1 500 244 Mozilla/5.0"
+  },
+  {
+    "timestamp": "2026-07-15T12:42:23.605Z",
+    "server": "bengaluru-gateway-nginx",
+    "source_ip": "198.51.100.77",
+    "user": "unknown",
+    "log_type": "HTTP_ACCESS",
+    "message": "GET /wp-login.php HTTP/1.1 404 125 nikto-scanner"
+  },
+  {
+    "timestamp": "2026-07-15T12:50:43.605Z",
+    "server": "delhi-edge-api",
+    "source_ip": "203.0.113.150",
+    "user": "unknown",
+    "log_type": "HTTP_ACCESS",
+    "message": "POST /api/v1/feedback HTTP/1.1 400 98 <script>alert(document.domain)</script>"
+  },
+  {
+    "timestamp": "2026-07-15T12:59:03.605Z",
+    "server": "bengaluru-gateway-nginx",
+    "source_ip": "198.51.100.89",
+    "user": "unknown",
+    "log_type": "HTTP_ACCESS",
+    "message": "GET /../../../../etc/passwd HTTP/1.1 400 125 curl/7.68"
+  }
+]
